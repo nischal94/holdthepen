@@ -1,15 +1,12 @@
 import type { NextConfig } from "next";
+import { securityHeaders } from "./lib/security-headers";
 
 const nextConfig: NextConfig = {
   async headers() {
     return [
       {
         source: "/:path*",
-        headers: [
-          // WebMCP requires an origin-isolated document. Request isolation
-          // affirmatively instead of relying on the platform default.
-          { key: "Origin-Agent-Cluster", value: "?1" },
-        ],
+        headers: securityHeaders(process.env.NODE_ENV === "production"),
       },
     ];
   },
