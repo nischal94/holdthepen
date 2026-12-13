@@ -35,7 +35,10 @@ export function securityHeaders(production: boolean): Header[] {
     { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   ];
   if (production) {
-    headers.push({ key: "Content-Security-Policy", value: CONTENT_SECURITY_POLICY });
+    headers.push({
+      key: "Content-Security-Policy",
+      value: CONTENT_SECURITY_POLICY,
+    });
   }
   return headers;
 }

@@ -15,7 +15,7 @@ describe("securityHeaders", () => {
     expect(value(headers, "X-Frame-Options")).toBe("DENY");
     expect(value(headers, "X-Content-Type-Options")).toBe("nosniff");
     expect(value(headers, "Referrer-Policy")).toBe(
-      "strict-origin-when-cross-origin",
+      "strict-origin-when-cross-origin"
     );
     expect(value(headers, "Permissions-Policy")).toContain("camera=()");
     expect(value(headers, "Cross-Origin-Opener-Policy")).toBe("same-origin");
@@ -34,6 +34,8 @@ describe("securityHeaders", () => {
   });
 
   it("omits the CSP in development so hot reload can use eval", () => {
-    expect(value(securityHeaders(false), "Content-Security-Policy")).toBeUndefined();
+    expect(
+      value(securityHeaders(false), "Content-Security-Policy")
+    ).toBeUndefined();
   });
 });
